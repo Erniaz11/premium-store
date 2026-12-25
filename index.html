@@ -1,0 +1,871 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURUM — премиальный магазин товаров для тех, кто ценит стиль, качество и детали.">
+  <title>AURUM — Премиальный магазин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Cursor glow -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-mark">
+        <span class="preloader-line"></span>
+        <span class="preloader-diamond"></span>
+        <span class="preloader-line"></span>
+      </div>
+      <div class="preloader-word">AURUM</div>
+      <div class="preloader-tag">curated excellence</div>
+      <div class="preloader-bar">
+        <div class="preloader-bar-fill" id="preloaderFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <a class="brand" href="index.html" aria-label="AURUM на главную">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M12 7L15.5 9.5V14.5L12 17L8.5 14.5V9.5L12 7Z" fill="currentColor" opacity="0.9"/>
+        </svg>
+      </span>
+      <span class="brand-name">AURUM</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a class="nav-link" href="#collections">Коллекции</a>
+      <a class="nav-link" href="#catalog">Каталог</a>
+      <a class="nav-link" href="#about">О бренде</a>
+      <a class="nav-link" href="reviews/index.html">Отзывы</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Поиск" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20L16.5 16.5"/>
+        </svg>
+      </button>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Открыть корзину">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8Z"/>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Search overlay -->
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-overlay-inner">
+      <div class="search-label">Поиск по коллекции</div>
+      <div class="search-input-wrap">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20L16.5 16.5"/>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Например: часы, сумка, аромат..." autocomplete="off">
+        <button class="search-close" id="searchClose" aria-label="Закрыть поиск">&times;</button>
+      </div>
+      <div class="search-suggestions">
+        <span>Популярное:</span>
+        <button class="suggestion-pill" data-query="часы">Часы</button>
+        <button class="suggestion-pill" data-query="сумка">Сумки</button>
+        <button class="suggestion-pill" data-query="аромат">Ароматы</button>
+        <button class="suggestion-pill" data-query="украшения">Украшения</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <nav class="mobile-nav">
+        <a class="mobile-nav-link" href="#collections"><span class="mobile-nav-num">01</span>Коллекции</a>
+        <a class="mobile-nav-link" href="#catalog"><span class="mobile-nav-num">02</span>Каталог</a>
+        <a class="mobile-nav-link" href="#about"><span class="mobile-nav-num">03</span>О бренде</a>
+        <a class="mobile-nav-link" href="reviews/index.html"><span class="mobile-nav-num">04</span>Отзывы</a>
+      </nav>
+      <div class="mobile-menu-footer">
+        <p>Премиальный магазин<br>для тех, кто выбирает лучшее.</p>
+        <a class="mobile-menu-cta" href="#catalog">Смотреть каталог</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-orb hero-orb-a"></div>
+        <div class="hero-orb hero-orb-b"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-noise"></div>
+        <svg class="hero-ring" viewBox="0 0 600 600" fill="none">
+          <circle cx="300" cy="300" r="260" stroke="rgba(201,169,110,0.18)" stroke-width="1"/>
+          <circle cx="300" cy="300" r="200" stroke="rgba(201,169,110,0.10)" stroke-width="1"/>
+          <circle cx="300" cy="300" r="140" stroke="rgba(201,169,110,0.08)" stroke-width="1"/>
+          <path d="M300 40 L300 70 M300 530 L300 560 M40 300 L70 300 M530 300 L560 300" stroke="rgba(201,169,110,0.35)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow hero-anim">
+          <span class="eyebrow-line"></span>
+          <span>Новая коллекция 2026</span>
+        </p>
+        <h1 class="hero-title">
+          <span class="hero-title-line hero-anim"><span class="hero-title-word">Искусство</span></span>
+          <span class="hero-title-line hero-anim"><span class="hero-title-word hero-title-italic">выбирать</span></span>
+          <span class="hero-title-line hero-anim"><span class="hero-title-word">лучшее.</span></span>
+        </h1>
+        <p class="hero-lead hero-anim">
+          AURUM — пространство, где каждая вещь создана радовать.
+          Тщательно отобранные коллекции для тех, кто ценит безупречный стиль и качество в деталях.
+        </p>
+        <div class="hero-cta hero-anim">
+          <a class="btn-primary" href="#catalog">
+            <span>Смотреть коллекцию</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+          <a class="btn-ghost" href="#about">
+            <span class="btn-ghost-dot"></span>
+            <span>Узнать о бренде</span>
+          </a>
+        </div>
+
+        <div class="hero-stats hero-anim">
+          <div class="stat">
+            <div class="stat-value"><span class="counter" data-target="250">0</span>+</div>
+            <div class="stat-label">Премиальных товаров</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <div class="stat-value"><span class="counter" data-target="12">0</span>k</div>
+            <div class="stat-label">Довольных клиентов</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <div class="stat-value"><span class="counter" data-target="48">0</span>ч</div>
+            <div class="stat-label">Быстрая доставка</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual hero-anim">
+        <div class="hero-card">
+          <div class="hero-card-media">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1200&auto=format&fit=crop" alt="Премиальные часы — избранный товар AURUM" class="hero-card-img" loading="eager" fetchpriority="high">
+            <div class="hero-card-overlay"></div>
+            <div class="hero-card-badge">
+              <span class="badge-dot"></span>
+              Хит сезона
+            </div>
+          </div>
+          <div class="hero-card-info">
+            <div>
+              <p class="hero-card-label">Избранное</p>
+              <h3 class="hero-card-name">Chrono Élite</h3>
+            </div>
+            <p class="hero-card-price">24 900 ₽</p>
+          </div>
+        </div>
+        <div class="hero-float hero-float-a">
+          <div class="hero-float-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 8.8l6.5-.9L12 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="hero-float-title">4.9 / 5</div>
+            <div class="hero-float-text">Рейтинг магазина</div>
+          </div>
+        </div>
+        <div class="hero-float hero-float-b">
+          <div class="hero-float-avatars">
+            <span style="background-image:url('https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=100&auto=format&fit=crop')"></span>
+            <span style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop')"></span>
+            <span style="background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=100&auto=format&fit=crop')"></span>
+          </div>
+          <div class="hero-float-text">12k+ счастливых покупателей</div>
+        </div>
+      </div>
+
+      <a class="scroll-hint" href="#collections" aria-label="Прокрутить вниз">
+        <span class="scroll-hint-line"></span>
+        <span class="scroll-hint-text">Scroll</span>
+      </a>
+
+      <!-- Cute eye companion -->
+      <div class="eye-companion" id="eyeCompanion" aria-hidden="true">
+        <div class="eye-companion-bubble" id="eyeBubble">Привет! Я слежу за стилем 👀</div>
+        <div class="eye-companion-body">
+          <div class="eye-face">
+            <div class="eye eye-left">
+              <div class="eye-white">
+                <div class="eye-pupil" id="pupilLeft">
+                  <span class="eye-spark"></span>
+                </div>
+              </div>
+              <div class="eye-lid"></div>
+            </div>
+            <div class="eye eye-right">
+              <div class="eye-white">
+                <div class="eye-pupil" id="pupilRight">
+                  <span class="eye-spark"></span>
+                </div>
+              </div>
+              <div class="eye-lid"></div>
+            </div>
+          </div>
+          <div class="eye-mouth"></div>
+        </div>
+        <div class="eye-companion-label">Aurum Eye</div>
+      </div>
+    </section>
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Бесплатная доставка от 5 000 ₽</span>
+        <span class="marquee-star">&#10022;</span>
+        <span class="marquee-item">Премиальная упаковка</span>
+        <span class="marquee-star">&#10022;</span>
+        <span class="marquee-item">Гарантия подлинности</span>
+        <span class="marquee-star">&#10022;</span>
+        <span class="marquee-item">Возврат 30 дней</span>
+        <span class="marquee-star">&#10022;</span>
+        <span class="marquee-item">Персональный сервис</span>
+        <span class="marquee-star">&#10022;</span>
+        <span class="marquee-item">Бесплатная доставка от 5 000 ₽</span>
+        <span class="marquee-star">&#10022;</span>
+        <span class="marquee-item">Премиальная упаковка</span>
+        <span class="marquee-star">&#10022;</span>
+        <span class="marquee-item">Гарантия подлинности</span>
+        <span class="marquee-star">&#10022;</span>
+        <span class="marquee-item">Возврат 30 дней</span>
+        <span class="marquee-star">&#10022;</span>
+        <span class="marquee-item">Персональный сервис</span>
+        <span class="marquee-star">&#10022;</span>
+      </div>
+    </div>
+
+    <!-- Collections -->
+    <section class="section collections" id="collections">
+      <div class="container">
+        <div class="section-heading-row reveal">
+          <div class="section-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Коллекции</span></p>
+            <h2 class="section-title">Выберите своё <em>настроение</em></h2>
+            <p class="section-lead">Четыре направления, объединённые одной идеей — безупречное качество и характер в каждой детали.</p>
+          </div>
+          <a class="btn-ghost" href="#catalog">
+            <span class="btn-ghost-dot"></span>
+            <span>Весь каталог</span>
+          </a>
+        </div>
+
+        <div class="collections-grid">
+          <button class="collection-card reveal" data-filter="accessories">
+            <div class="collection-media">
+              <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200&auto=format&fit=crop" alt="Коллекция аксессуаров" loading="lazy">
+            </div>
+            <div class="collection-overlay"></div>
+            <div class="collection-content">
+              <p class="collection-index">01</p>
+              <h3 class="collection-name">Аксессуары</h3>
+              <p class="collection-desc">Часы и детали, которые говорят за вас</p>
+              <span class="collection-link">
+                <span>Смотреть</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </button>
+          <button class="collection-card reveal" data-filter="bags">
+            <div class="collection-media">
+              <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=1200&auto=format&fit=crop" alt="Коллекция сумок" loading="lazy">
+            </div>
+            <div class="collection-overlay"></div>
+            <div class="collection-content">
+              <p class="collection-index">02</p>
+              <h3 class="collection-name">Сумки</h3>
+              <p class="collection-desc">Форма, функция и безупречная кожа</p>
+              <span class="collection-link">
+                <span>Смотреть</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </button>
+          <button class="collection-card reveal" data-filter="fragrance">
+            <div class="collection-media">
+              <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1200&auto=format&fit=crop" alt="Коллекция ароматов" loading="lazy">
+            </div>
+            <div class="collection-overlay"></div>
+            <div class="collection-content">
+              <p class="collection-index">03</p>
+              <h3 class="collection-name">Ароматы</h3>
+              <p class="collection-desc">Характер, который остаётся в памяти</p>
+              <span class="collection-link">
+                <span>Смотреть</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </button>
+          <button class="collection-card reveal" data-filter="home">
+            <div class="collection-media">
+              <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=1200&auto=format&fit=crop" alt="Коллекция для дома" loading="lazy">
+            </div>
+            <div class="collection-overlay"></div>
+            <div class="collection-content">
+              <p class="collection-index">04</p>
+              <h3 class="collection-name">Для дома</h3>
+              <p class="collection-desc">Атмосфера уюта и тихой роскоши</p>
+              <span class="collection-link">
+                <span>Смотреть</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section class="section catalog" id="catalog">
+      <div class="container">
+        <div class="section-heading-row reveal">
+          <div class="section-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Каталог</span></p>
+            <h2 class="section-title">Избранные <em>предметы</em></h2>
+            <p class="section-lead">Каждая позиция в нашей коллекции прошла ручной отбор. Только то, чем мы гордимся.</p>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar reveal">
+          <div class="filters" id="filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="accessories">Аксессуары</button>
+            <button class="filter-btn" data-filter="bags">Сумки</button>
+            <button class="filter-btn" data-filter="fragrance">Ароматы</button>
+            <button class="filter-btn" data-filter="home">Для дома</button>
+          </div>
+          <div class="catalog-count"><span id="catalogCount">8</span> товаров</div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <article class="product-card reveal" data-category="accessories" data-name="Часы Chrono Élite">
+            <div class="product-media">
+              <div class="product-media-inner">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=900&auto=format&fit=crop" alt="Часы Chrono Élite" loading="lazy">
+              </div>
+              <div class="product-badges"><span class="pill pill-gold">Хит</span></div>
+              <button class="product-wish" aria-label="Добавить в избранное" data-wish>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7.5-4.5-10.2-8.7C-0.4 8.6 1 4.5 4.4 2.9A5.4 5.4 0 0 1 12 5.2a5.4 5.4 0 0 1 7.6-2.3c3.4 1.6 4.8 5.7 2.6 9.4C19.5 16.5 12 21 12 21Z"/></svg>
+              </button>
+              <div class="product-actions">
+                <button class="btn-quick-add" data-add-to-cart data-id="p1" data-name="Часы Chrono Élite" data-price="24900" data-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=400&auto=format&fit=crop">
+                  <span>В корзину</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Аксессуары</p>
+              <h3 class="product-name">Часы Chrono Élite</h3>
+              <div class="product-bottom">
+                <p class="product-price">24 900 ₽</p>
+                <div class="product-rating" aria-label="Рейтинг 4.9 из 5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57 6.1 20.68l1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg><span>4.9</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="bags" data-name="Сумка Ivory Tote">
+            <div class="product-media">
+              <div class="product-media-inner">
+                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=900&auto=format&fit=crop" alt="Сумка Ivory Tote" loading="lazy">
+              </div>
+              <div class="product-badges"><span class="pill">New</span></div>
+              <button class="product-wish" aria-label="Добавить в избранное" data-wish>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7.5-4.5-10.2-8.7C-0.4 8.6 1 4.5 4.4 2.9A5.4 5.4 0 0 1 12 5.2a5.4 5.4 0 0 1 7.6-2.3c3.4 1.6 4.8 5.7 2.6 9.4C19.5 16.5 12 21 12 21Z"/></svg>
+              </button>
+              <div class="product-actions">
+                <button class="btn-quick-add" data-add-to-cart data-id="p2" data-name="Сумка Ivory Tote" data-price="18600" data-image="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=400&auto=format&fit=crop">
+                  <span>В корзину</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Сумки</p>
+              <h3 class="product-name">Сумка Ivory Tote</h3>
+              <div class="product-bottom">
+                <p class="product-price">18 600 ₽</p>
+                <div class="product-rating" aria-label="Рейтинг 4.8 из 5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57 6.1 20.68l1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg><span>4.8</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="fragrance" data-name="Аромат Noir Essence">
+            <div class="product-media">
+              <div class="product-media-inner">
+                <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=900&auto=format&fit=crop" alt="Аромат Noir Essence" loading="lazy">
+              </div>
+              <div class="product-badges"><span class="pill pill-gold">Бестселлер</span></div>
+              <button class="product-wish" aria-label="Добавить в избранное" data-wish>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7.5-4.5-10.2-8.7C-0.4 8.6 1 4.5 4.4 2.9A5.4 5.4 0 0 1 12 5.2a5.4 5.4 0 0 1 7.6-2.3c3.4 1.6 4.8 5.7 2.6 9.4C19.5 16.5 12 21 12 21Z"/></svg>
+              </button>
+              <div class="product-actions">
+                <button class="btn-quick-add" data-add-to-cart data-id="p3" data-name="Аромат Noir Essence" data-price="8900" data-image="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=400&auto=format&fit=crop">
+                  <span>В корзину</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Ароматы</p>
+              <h3 class="product-name">Аромат Noir Essence</h3>
+              <div class="product-bottom">
+                <p class="product-price">8 900 ₽</p>
+                <div class="product-rating" aria-label="Рейтинг 5.0 из 5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57 6.1 20.68l1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg><span>5.0</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="accessories" data-name="Очки Solare">
+            <div class="product-media">
+              <div class="product-media-inner">
+                <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=900&auto=format&fit=crop" alt="Очки Solare" loading="lazy">
+              </div>
+              <div class="product-badges"><span class="pill">Limited</span></div>
+              <button class="product-wish" aria-label="Добавить в избранное" data-wish>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7.5-4.5-10.2-8.7C-0.4 8.6 1 4.5 4.4 2.9A5.4 5.4 0 0 1 12 5.2a5.4 5.4 0 0 1 7.6-2.3c3.4 1.6 4.8 5.7 2.6 9.4C19.5 16.5 12 21 12 21Z"/></svg>
+              </button>
+              <div class="product-actions">
+                <button class="btn-quick-add" data-add-to-cart data-id="p4" data-name="Очки Solare" data-price="12400" data-image="https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=400&auto=format&fit=crop">
+                  <span>В корзину</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Аксессуары</p>
+              <h3 class="product-name">Очки Solare</h3>
+              <div class="product-bottom">
+                <p class="product-price">12 400 ₽</p>
+                <div class="product-rating" aria-label="Рейтинг 4.7 из 5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57 6.1 20.68l1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg><span>4.7</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="accessories" data-name="Наушники Aria Pro">
+            <div class="product-media">
+              <div class="product-media-inner">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=900&auto=format&fit=crop" alt="Наушники Aria Pro" loading="lazy">
+              </div>
+              <div class="product-badges"><span class="pill">New</span></div>
+              <button class="product-wish" aria-label="Добавить в избранное" data-wish>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7.5-4.5-10.2-8.7C-0.4 8.6 1 4.5 4.4 2.9A5.4 5.4 0 0 1 12 5.2a5.4 5.4 0 0 1 7.6-2.3c3.4 1.6 4.8 5.7 2.6 9.4C19.5 16.5 12 21 12 21Z"/></svg>
+              </button>
+              <div class="product-actions">
+                <button class="btn-quick-add" data-add-to-cart data-id="p5" data-name="Наушники Aria Pro" data-price="21900" data-image="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=400&auto=format&fit=crop">
+                  <span>В корзину</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Аксессуары</p>
+              <h3 class="product-name">Наушники Aria Pro</h3>
+              <div class="product-bottom">
+                <p class="product-price">21 900 ₽</p>
+                <div class="product-rating" aria-label="Рейтинг 4.9 из 5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57 6.1 20.68l1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg><span>4.9</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="home" data-name="Свеча Amber & Oud">
+            <div class="product-media">
+              <div class="product-media-inner">
+                <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=900&auto=format&fit=crop" alt="Свеча Amber & Oud" loading="lazy">
+              </div>
+              <div class="product-badges"><span class="pill pill-soft">Handmade</span></div>
+              <button class="product-wish" aria-label="Добавить в избранное" data-wish>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7.5-4.5-10.2-8.7C-0.4 8.6 1 4.5 4.4 2.9A5.4 5.4 0 0 1 12 5.2a5.4 5.4 0 0 1 7.6-2.3c3.4 1.6 4.8 5.7 2.6 9.4C19.5 16.5 12 21 12 21Z"/></svg>
+              </button>
+              <div class="product-actions">
+                <button class="btn-quick-add" data-add-to-cart data-id="p6" data-name="Свеча Amber &amp; Oud" data-price="3900" data-image="https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=400&auto=format&fit=crop">
+                  <span>В корзину</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Для дома</p>
+              <h3 class="product-name">Свеча Amber &amp; Oud</h3>
+              <div class="product-bottom">
+                <p class="product-price">3 900 ₽</p>
+                <div class="product-rating" aria-label="Рейтинг 4.8 из 5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57 6.1 20.68l1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg><span>4.8</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="bags" data-name="Рюкзак Urban Leather">
+            <div class="product-media">
+              <div class="product-media-inner">
+                <img src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?q=80&w=900&auto=format&fit=crop" alt="Рюкзак Urban Leather" loading="lazy">
+              </div>
+              <div class="product-badges"><span class="pill">New</span></div>
+              <button class="product-wish" aria-label="Добавить в избранное" data-wish>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7.5-4.5-10.2-8.7C-0.4 8.6 1 4.5 4.4 2.9A5.4 5.4 0 0 1 12 5.2a5.4 5.4 0 0 1 7.6-2.3c3.4 1.6 4.8 5.7 2.6 9.4C19.5 16.5 12 21 12 21Z"/></svg>
+              </button>
+              <div class="product-actions">
+                <button class="btn-quick-add" data-add-to-cart data-id="p7" data-name="Рюкзак Urban Leather" data-price="16400" data-image="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?q=80&w=400&auto=format&fit=crop">
+                  <span>В корзину</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Сумки</p>
+              <h3 class="product-name">Рюкзак Urban Leather</h3>
+              <div class="product-bottom">
+                <p class="product-price">16 400 ₽</p>
+                <div class="product-rating" aria-label="Рейтинг 4.9 из 5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57 6.1 20.68l1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg><span>4.9</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="fragrance" data-name="Диффузор Santal Rose">
+            <div class="product-media">
+              <div class="product-media-inner">
+                <img src="https://images.unsplash.com/photo-1608528577891-eb055944f2e7?q=80&w=900&auto=format&fit=crop" alt="Диффузор Santal Rose" loading="lazy">
+              </div>
+              <div class="product-badges"><span class="pill pill-soft">Для дома</span></div>
+              <button class="product-wish" aria-label="Добавить в избранное" data-wish>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7.5-4.5-10.2-8.7C-0.4 8.6 1 4.5 4.4 2.9A5.4 5.4 0 0 1 12 5.2a5.4 5.4 0 0 1 7.6-2.3c3.4 1.6 4.8 5.7 2.6 9.4C19.5 16.5 12 21 12 21Z"/></svg>
+              </button>
+              <div class="product-actions">
+                <button class="btn-quick-add" data-add-to-cart data-id="p8" data-name="Диффузор Santal Rose" data-price="5600" data-image="https://images.unsplash.com/photo-1608528577891-eb055944f2e7?q=80&w=400&auto=format&fit=crop">
+                  <span>В корзину</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Ароматы</p>
+              <h3 class="product-name">Диффузор Santal Rose</h3>
+              <div class="product-bottom">
+                <p class="product-price">5 600 ₽</p>
+                <div class="product-rating" aria-label="Рейтинг 4.8 из 5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57 6.1 20.68l1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg><span>4.8</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="catalog-empty" id="catalogEmpty" aria-live="polite">Ничего не найдено. Попробуйте другой фильтр или запрос.</p>
+      </div>
+    </section>
+    <!-- Feature banner -->
+    <section class="feature-banner">
+      <div class="feature-banner-media" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1800&auto=format&fit=crop" alt="" loading="lazy">
+        <div class="feature-banner-overlay"></div>
+      </div>
+      <div class="container feature-banner-inner">
+        <p class="eyebrow reveal"><span class="eyebrow-line"></span><span>Философия AURUM</span></p>
+        <h2 class="feature-banner-title reveal">
+          <span class="feature-banner-line">Меньше вещей.</span>
+          <span class="feature-banner-line feature-banner-line-italic">Больше смысла.</span>
+        </h2>
+        <p class="feature-banner-text reveal">Мы верим, что настоящая роскошь — в осознанном выборе. Каждая вещь в AURUM создана служить долго и радовать каждый день.</p>
+        <a class="btn-primary reveal" href="#about">
+          <span>Наша история</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- About / Benefits -->
+    <section class="section about" id="about">
+      <div class="container about-layout">
+        <div class="about-visual reveal">
+          <div class="about-image-main">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop" alt="Атмосфера магазина AURUM" loading="lazy">
+          </div>
+          <div class="about-image-inset">
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=800&auto=format&fit=crop" alt="Детали премиальных изделий" loading="lazy">
+          </div>
+          <div class="about-badge">
+            <div class="about-badge-inner">
+              <span class="about-badge-top">Since</span>
+              <span class="about-badge-year">2018</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>О бренде</span></p>
+          <h2 class="section-title">Создаём опыт,<br>а не просто <em>продажи</em></h2>
+          <p class="section-lead">AURUM родился из любви к вещам, которые не теряют актуальности. Мы собираем коллекции, в которых сочетаются эстетика, функциональность и характер.</p>
+
+          <div class="benefits">
+            <div class="benefit">
+              <div class="benefit-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.6-4.9-2.6-4.9 2.6.9-5.6-4-3.9 5.5-.8L12 2Z"/>
+                </svg>
+              </div>
+              <div class="benefit-body">
+                <h3 class="benefit-title">Отбор качества</h3>
+                <p class="benefit-text">Каждый товар проходит ручную проверку перед тем, как попасть в коллекцию.</p>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="benefit-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <path d="M3 7h11v8H3zM14 10h4l3 3v2h-7v-5Z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/>
+                </svg>
+              </div>
+              <div class="benefit-body">
+                <h3 class="benefit-title">Бережная доставка</h3>
+                <p class="benefit-text">Доставим за 48 часов в премиальной упаковке, которая сама по себе — подарок.</p>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="benefit-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-5"/>
+                </svg>
+              </div>
+              <div class="benefit-body">
+                <h3 class="benefit-title">Гарантия подлинности</h3>
+                <p class="benefit-text">Мы работаем только с проверенными производителями и даём честную гарантию.</p>
+              </div>
+            </div>
+          </div>
+
+          <a class="btn-ghost about-link" href="reviews/index.html">
+            <span class="btn-ghost-dot"></span>
+            <span>Читать отзывы клиентов</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews teaser (multi-page) -->
+    <section class="section reviews-teaser" id="reviews-teaser">
+      <div class="container">
+        <div class="reviews-teaser-layout">
+          <div class="reviews-teaser-left reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Отзывы</span></p>
+            <h2 class="section-title">Нас выбирают <em>за детали</em></h2>
+            <p class="section-lead">Мы вынесли отзывы на отдельную страницу, чтобы вам было удобно читать реальные впечатления и делиться своими. А ещё там живёт наш мини-помощник.</p>
+            <div class="reviews-teaser-score">
+              <div class="reviews-rating-score">4.9</div>
+              <div class="reviews-rating-meta">
+                <div class="reviews-stars" aria-label="Рейтинг 4.9 из 5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57 6.1 20.68l1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57 6.1 20.68l1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57 6.1 20.68l1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57 6.1 20.68l1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57 6.1 20.68l1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg>
+                </div>
+                <span>средняя оценка покупателей</span>
+              </div>
+            </div>
+            <a class="btn-primary" href="reviews/index.html">
+              <span>Перейти к отзывам</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="reviews-teaser-cards reveal">
+            <article class="mini-review">
+              <div class="mini-review-top">
+                <div class="mini-review-avatar" style="background-image:url('https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=120&auto=format&fit=crop')"></div>
+                <div>
+                  <div class="mini-review-name">Анна К.</div>
+                  <div class="mini-review-stars">★★★★★</div>
+                </div>
+              </div>
+              <p class="mini-review-text">«Упаковка, сервис, качество — всё на высоте. Очень приятный магазин.»</p>
+            </article>
+            <article class="mini-review">
+              <div class="mini-review-top">
+                <div class="mini-review-avatar" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=120&auto=format&fit=crop')"></div>
+                <div>
+                  <div class="mini-review-name">Дмитрий В.</div>
+                  <div class="mini-review-stars">★★★★★</div>
+                </div>
+              </div>
+              <p class="mini-review-text">«Часы пришли быстро, выглядят даже лучше, чем на фото. Рекомендую.»</p>
+            </article>
+            <div class="reviews-teaser-note">
+              <span class="reviews-teaser-note-icon">💬</span>
+              <p>На странице отзывов есть мини-бот, который поможет с выбором и ответит на вопросы.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section newsletter" id="newsletter">
+      <div class="container newsletter-layout">
+        <div class="newsletter-content reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Закрытый клуб</span></p>
+          <h2 class="section-title">Будьте первыми,<br>кто узнает о <em>новинках</em></h2>
+          <p class="section-lead">Подпишитесь на рассылку и получите ранний доступ к новым коллекциям, приватным предложениям и вдохновению от AURUM.</p>
+        </div>
+        <div class="newsletter-form-wrap reveal">
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label class="field-label" for="emailInput">Электронная почта</label>
+            <div class="field-row">
+              <input type="email" id="emailInput" class="field-input" placeholder="name@example.com" autocomplete="email">
+              <button type="submit" class="btn-primary btn-submit">
+                <span>Подписаться</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+            <p class="form-note" id="formNote">Нажимая «Подписаться», вы соглашаетесь получать новости AURUM. Без спама.</p>
+          </form>
+          <div class="newsletter-perks">
+            <div class="perk">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 12 4 4 10-9"/></svg>
+              <span>Ранний доступ к дропам</span>
+            </div>
+            <div class="perk">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 12 4 4 10-9"/></svg>
+              <span>Персональные подборки</span>
+            </div>
+            <div class="perk">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 12 4 4 10-9"/></svg>
+              <span>Секретные предложения</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M12 7L15.5 9.5V14.5L12 17L8.5 14.5V9.5L12 7Z" fill="currentColor" opacity="0.9"/>
+              </svg>
+            </span>
+            <span class="brand-name">AURUM</span>
+          </div>
+          <p class="footer-tagline">Премиальный магазин для тех, кто выбирает лучшее. Качество, эстетика и характер в каждой детали.</p>
+          <div class="footer-socials">
+            <a class="social-link" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="social-link" href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 5 3 12l7 2 2 7 3-4 4 3 2-15Z"/></svg>
+            </a>
+            <a class="social-link" href="https://www.pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 21l3-8.5m-1.5 2c-.6-1-1-2.2-1-3.7 0-3.4 2.3-5.8 5.5-5.8 2.7 0 4.5 1.8 4.5 4.5 0 3.1-1.7 5.8-4.1 5.8-1 0-1.8-.5-2.2-1.2"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4 class="footer-title">Магазин</h4>
+            <ul class="footer-links">
+              <li><a href="#collections">Коллекции</a></li>
+              <li><a href="#catalog">Каталог</a></li>
+              <li><a href="#about">О бренде</a></li>
+              <li><a href="reviews/index.html">Отзывы</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-title">Помощь</h4>
+            <ul class="footer-links">
+              <li><a href="reviews/index.html#faq" class="footer-link-muted">Вопросы и ответы</a></li>
+              <li><a href="#" class="footer-link-muted">Доставка и оплата</a></li>
+              <li><a href="#" class="footer-link-muted">Возврат и обмен</a></li>
+              <li><a href="#" class="footer-link-muted">Уход за изделиями</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-title">Контакты</h4>
+            <ul class="footer-links">
+              <li><a href="mailto:hello@aurum.store">hello@aurum.store</a></li>
+              <li><a href="tel:+78000000000">+7 (800) 000-00-00</a></li>
+              <li><span class="footer-text">Ежедневно, 10:00 – 22:00</span></li>
+              <li><span class="footer-text">Москва, ул. Пречистенка, 12</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 AURUM. Все права защищены.</p>
+        <div class="footer-bottom-links">
+          <a href="#" class="footer-link-muted">Политика конфиденциальности</a>
+          <a href="#" class="footer-link-muted">Условия использования</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <div class="cart-panel" role="dialog" aria-modal="true" aria-label="Корзина">
+      <div class="cart-header">
+        <div class="cart-header-left">
+          <h3 class="cart-title">Корзина</h3>
+          <span class="cart-header-count" id="cartHeaderCount">0 товаров</span>
+        </div>
+        <button class="icon-btn cart-close" id="cartClose" aria-label="Закрыть корзину">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="cart-body" id="cartBody"></div>
+      <div class="cart-footer">
+        <div class="cart-promo-note" id="cartPromoNote">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7v-5Z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+          <span>Бесплатная доставка от 5 000 ₽</span>
+        </div>
+        <div class="cart-total-row">
+          <span>Итого</span>
+          <span class="cart-total-value" id="cartTotal">0 ₽</span>
+        </div>
+        <button class="btn-primary btn-primary-full" id="checkoutBtn">
+          <span>Оформить заказ</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="cart-footer-note">Демо-версия магазина. Оплата не подключена.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+  <button class="back-to-top" id="backToTop" aria-label="Наверх">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
