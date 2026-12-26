@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="О бренде AURUM — философия, качество и сервис.">
+  <title>AURUM — О бренде</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-mark"><span class="preloader-line"></span><span class="preloader-diamond"></span><span class="preloader-line"></span></div>
+      <div class="preloader-word">AURUM</div>
+      <div class="preloader-tag">curated excellence</div>
+      <div class="preloader-bar"><div class="preloader-bar-fill" id="preloaderFill"></div></div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <a class="brand" href="index.html" aria-label="AURUM на главную">
+      <span class="brand-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" stroke="currentColor" stroke-width="1.2"/><path d="M12 7L15.5 9.5V14.5L12 17L8.5 14.5V9.5L12 7Z" fill="currentColor" opacity="0.9"/></svg></span>
+      <span class="brand-name">AURUM</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a class="nav-link" href="collections.html">Коллекции</a>
+      <a class="nav-link" href="catalog.html">Каталог</a>
+      <a class="nav-link active" href="about.html">О бренде</a>
+      <a class="nav-link" href="reviews/index.html">Отзывы</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="catalog.html" aria-label="Каталог"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20L16.5 16.5"/></svg></a>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Открыть корзину"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8Z"/></svg><span class="cart-count" id="cartCount">0</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <nav class="mobile-nav">
+        <a class="mobile-nav-link" href="index.html"><span class="mobile-nav-num">01</span>Главная</a>
+        <a class="mobile-nav-link" href="collections.html"><span class="mobile-nav-num">02</span>Коллекции</a>
+        <a class="mobile-nav-link" href="catalog.html"><span class="mobile-nav-num">03</span>Каталог</a>
+        <a class="mobile-nav-link" href="about.html"><span class="mobile-nav-num">04</span>О бренде</a>
+        <a class="mobile-nav-link" href="reviews/index.html"><span class="mobile-nav-num">05</span>Отзывы</a>
+      </nav>
+      <div class="mobile-menu-footer"><p>Премиальный магазин<br>для тех, кто выбирает лучшее.</p><a class="mobile-menu-cta" href="catalog.html">Смотреть каталог</a></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow hero-anim"><span class="eyebrow-line"></span><span>О бренде</span></p>
+        <h1 class="page-hero-title hero-anim">Мы создаём опыт,<br><span class="page-hero-italic">а не просто продажи.</span></h1>
+        <p class="page-hero-lead hero-anim">AURUM — это магазин о вкусе, спокойствии и удовольствии от вещей, которые действительно подходят вам.</p>
+      </div>
+    </section>
+
+    <section class="section about" style="padding-top: 30px;">
+      <div class="container about-layout">
+        <div class="about-visual reveal">
+          <div class="about-image-main">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop" alt="Атмосфера магазина AURUM" loading="lazy">
+          </div>
+          <div class="about-image-inset">
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=800&auto=format&fit=crop" alt="Детали премиальных изделий" loading="lazy">
+          </div>
+          <div class="about-badge">
+            <div class="about-badge-inner">
+              <span class="about-badge-top">Since</span>
+              <span class="about-badge-year">2018</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Философия</span></p>
+          <h2 class="section-title">Тихая роскошь<br>в каждом <em>выборе</em></h2>
+          <p class="section-lead">Мы верим, что премиальность — это не громкие слова, а ощущения: вес качественной вещи в руках, идеальная упаковка, быстрая доставка и заботливый сервис.</p>
+          <p class="about-text">AURUM появился как маленькая подборка любимых вещей. Сегодня это пространство, где каждая позиция проходит ручной отбор. Мы выбираем не «просто товары», а предметы с характером — те, которые хочется использовать каждый день.</p>
+          <a class="btn-primary" href="catalog.html"><span>Перейти в каталог</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section collection-values">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Наши принципы</span></p>
+          <h2 class="section-title">То, что делает AURUM <em>особенным</em></h2>
+        </div>
+        <div class="values-grid">
+          <div class="value-card reveal"><div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.6-4.9-2.6-4.9 2.6.9-5.6-4-3.9 5.5-.8L12 2Z"/></svg></div><h3>Отбор качества</h3><p>Каждый товар проходит ручную проверку перед тем, как попасть в коллекцию.</p></div>
+          <div class="value-card reveal"><div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7v-5Z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></div><h3>Бережная доставка</h3><p>Доставим быстро и красиво — упаковка сама по себе выглядит как подарок.</p></div>
+          <div class="value-card reveal"><div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-5"/></svg></div><h3>Честный сервис</h3><p>Мы на связи, помогаем с выбором и отвечаем на вопросы без лишней формальности.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-quote">
+      <div class="container about-quote-inner reveal">
+        <p class="about-quote-mark">“</p>
+        <blockquote class="about-quote-text">Лучшая вещь — та, которую вы выбираете один раз и радуетесь ей каждый день.</blockquote>
+        <p class="about-quote-sign">Команда AURUM</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo"><span class="brand-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" stroke="currentColor" stroke-width="1.2"/><path d="M12 7L15.5 9.5V14.5L12 17L8.5 14.5V9.5L12 7Z" fill="currentColor" opacity="0.9"/></svg></span><span class="brand-name">AURUM</span></div>
+          <p class="footer-tagline">Премиальный магазин для тех, кто выбирает лучшее.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col"><h4 class="footer-title">Магазин</h4><ul class="footer-links"><li><a href="collections.html">Коллекции</a></li><li><a href="catalog.html">Каталог</a></li><li><a href="about.html">О бренде</a></li><li><a href="reviews/index.html">Отзывы</a></li></ul></div>
+          <div class="footer-col"><h4 class="footer-title">Контакты</h4><ul class="footer-links"><li><a href="mailto:hello@aurum.store">hello@aurum.store</a></li><li><a href="tel:+78000000000">+7 (800) 000-00-00</a></li><li><span class="footer-text">Ежедневно, 10:00 – 22:00</span></li></ul></div>
+        </div>
+      </div>
+      <div class="footer-bottom"><p class="footer-copy">&copy; 2026 AURUM. Все права защищены.</p><div class="footer-bottom-links"><a href="index.html" class="footer-link-muted">На главную</a></div></div>
+    </div>
+  </footer>
+
+  <div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <div class="cart-panel" role="dialog" aria-modal="true" aria-label="Корзина">
+      <div class="cart-header"><div class="cart-header-left"><h3 class="cart-title">Корзина</h3><span class="cart-header-count" id="cartHeaderCount">0 товаров</span></div><button class="icon-btn cart-close" id="cartClose" aria-label="Закрыть корзину"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="cart-body" id="cartBody"></div>
+      <div class="cart-footer">
+        <div class="cart-promo-note" id="cartPromoNote"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7v-5Z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg><span>Бесплатная доставка от 5 000 ₽</span></div>
+        <div class="cart-total-row"><span>Итого</span><span class="cart-total-value" id="cartTotal">0 ₽</span></div>
+        <button class="btn-primary btn-primary-full" id="checkoutBtn"><span>Оформить заказ</span></button>
+        <p class="cart-footer-note">Демо-версия магазина. Оплата не подключена.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+  <button class="back-to-top" id="backToTop" aria-label="Наверх"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * AURUM — Premium Store (shared)
  * Works on both main page and reviews page.
  */
@@ -208,15 +208,25 @@
     applyFilters();
   }
   filterBtns.forEach((btn) => btn.addEventListener('click', () => setFilter(btn.getAttribute('data-filter') || 'all')));
-  $$('.collection-card[data-filter]').forEach((card) => {
-    card.addEventListener('click', () => {
-      const filter = card.getAttribute('data-filter') || 'all';
-      setFilter(filter);
-      const catalog = $('#catalog');
+  // Apply filter from URL (?filter=bags)
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlFilter = urlParams.get('filter');
+  if (urlFilter) {
+    const allowed = ['all','accessories','bags','fragrance','home'];
+    if (allowed.includes(urlFilter)) setFilter(urlFilter);
+  }
+  $$(".collection-card[data-filter]").forEach((card) => {
+    if (card.tagName && card.tagName.toLowerCase() === "a") return;
+    card.addEventListener("click", () => {
+      const filter = card.getAttribute("data-filter") || "all";
+      const catalog = $("#catalog");
       if (catalog) {
+        setFilter(filter);
         const headerH = header?.offsetHeight || 80;
         const top = window.scrollY + catalog.getBoundingClientRect().top - headerH - 16;
-        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      } else {
+        window.location.href = "catalog.html?filter=" + encodeURIComponent(filter);
       }
     });
   });
